@@ -115,6 +115,24 @@ h2 {
   position: relative;
 }
 
+.garlic .one {
+  display: grid;
+  place-items: center;
+}
+
+.garlic .two {
+  inset: 0;
+  object-fit: contain;
+  background: white;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .garlic:is(:hover, :focus-within) .two {
+    opacity: 1;
+  }
+}
+
 .two {
   width: 160px;
   height: 160px;
