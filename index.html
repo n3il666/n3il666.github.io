@@ -109,8 +109,7 @@
     <tr class="garlic">
       <td style="padding:16px;width:20%;vertical-align:middle">
         <div class="one">
-          <img src="images/garlic.png" width="160" alt="A fixed source introduces equivariance error, while an object-anchored source preserves equivariance.">
-          <img class="two" src="images/garlic-hat.gif" alt="A Franka robot running GARLIC picks up a hat and hangs it on a stand at 5.6× speed.">
+          <img id="garlic-preview" src="images/garlic.png" width="160" height="160" style="object-fit:contain" alt="A fixed source introduces equivariance error, while an object-anchored source preserves equivariance.">
         </div>
       </td>
       <td style="padding:8px;width:80%;vertical-align:middle">
@@ -131,6 +130,28 @@
         </p>
       </td>
     </tr>
+    <script>
+      {
+        const preview = document.getElementById('garlic-preview');
+        const row = preview.closest('tr');
+        const figure = preview.src;
+        const description = preview.alt;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        function updatePreview() {
+          const showDemo = !reducedMotion.matches &&
+            (row.matches(':hover') || row.querySelector(':focus-visible'));
+          preview.src = showDemo ? 'images/garlic-hat.gif' : figure;
+          preview.alt = showDemo ? 'A Franka robot running GARLIC hangs a hat on a stand at 5.6× speed.' : description;
+        }
+
+        row.addEventListener('mouseenter', updatePreview);
+        row.addEventListener('mouseleave', updatePreview);
+        row.addEventListener('focusin', updatePreview);
+        row.addEventListener('focusout', updatePreview);
+        reducedMotion.addEventListener('change', updatePreview);
+      }
+    </script>
 
     <tr>
       <td style="padding:16px;width:20%;vertical-align:middle">
